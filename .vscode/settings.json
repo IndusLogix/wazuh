@@ -1,0 +1,15 @@
+{
+  "cmake.configureOnOpen": false,
+  "cmake.sourceDirectory": "${workspaceFolder}/src",
+  "cmake.buildDirectory": "${workspaceFolder}/src/build",
+  "editor.rulers": [80, 120],
+  "files.associations": {
+    "agent.conf": "xml",
+    "ossec.conf": "xml",
+    "wazuh-manager.conf": "xml"
+  },
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "terminal.integrated.scrollback": 100000
+}

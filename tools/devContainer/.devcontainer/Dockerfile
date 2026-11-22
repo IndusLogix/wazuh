@@ -6,14 +6,16 @@ ARG CLANG_FORMAT_REF="llvmorg-22.1.1"
 # Optionally install the cmake for vcpkg
 COPY ./reinstall-cmake.sh /tmp/
 
-RUN if [ "${REINSTALL_CMAKE_VERSION_FROM_SOURCE}" != "none" ]; then \
+RUN sed -i 's/\r$//' /tmp/reinstall-cmake.sh \
+    && if [ "${REINSTALL_CMAKE_VERSION_FROM_SOURCE}" != "none" ]; then \
         chmod +x /tmp/reinstall-cmake.sh && /tmp/reinstall-cmake.sh ${REINSTALL_CMAKE_VERSION_FROM_SOURCE}; \
     fi \
     && rm -f /tmp/reinstall-cmake.sh
 
 # Build and install clang-format from source
 COPY ./reinstall-clang-format.sh /tmp/
-RUN apt-get update && apt-get -y install --no-install-recommends ninja-build \
+RUN sed -i 's/\r$//' /tmp/reinstall-clang-format.sh \
+    && apt-get update && apt-get -y install --no-install-recommends ninja-build \
     && chmod +x /tmp/reinstall-clang-format.sh \
     && /tmp/reinstall-clang-format.sh "${CLANG_FORMAT_REF}" \
     && rm -f /tmp/reinstall-clang-format.sh \

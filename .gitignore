@@ -8,6 +8,8 @@
 *.dll
 *.exe
 *.dylib
+debug.log
+/siemint/
 
 # Auto generated build files
 src/LOCATION
@@ -110,8 +112,12 @@ src/libwazuhext.*
 .project
 .settings/
 
-# Visual Studio Code files
-.vscode
+# Visual Studio Code user state is ignored, while the shared project
+# configuration is versioned for reproducible development.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
 
 # temporary vim files
 *.swp

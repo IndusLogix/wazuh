@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Keep fork-owned tooling consistent without renormalizing upstream sources.
+.github/scripts/check_spdx.sh text eol=lf
+.github/workflows/induslogix_*.yml text eol=lf
+.devcontainer/* text eol=lf
+docs/induslogix/* text eol=lf
+tools/induslogix/* text eol=lf

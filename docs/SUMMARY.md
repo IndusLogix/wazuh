@@ -209,3 +209,12 @@
 - [Glossary](ref/glossary.md)
 
 # Diagnostic Documentation
+
+- [IndusLogix Development](induslogix/README.md)
+  - [Product Blueprint](induslogix/PRODUCT_BLUEPRINT.md)
+  - [Hybrid Delivery Plan](induslogix/HYBRID_DELIVERY_PLAN.md)
+  - [M0 Baseline](induslogix/M0_BASELINE.md)
+  - [Fork Maintenance](induslogix/MAINTENANCE.md)
+  - [M1 Integration Interfaces](induslogix/M1_INTERFACES.md)
+  - [M1 Completion Report](induslogix/M1_REPORT.md)
+  - [M1 Security and Robustness Review](induslogix/SECURITY_REVIEW.md)

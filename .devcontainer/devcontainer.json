@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: GPL-2.0-only
+{
+  "name": "IndusLogix Wazuh Development",
+  "build": {
+    "context": "../tools/devContainer/.devcontainer",
+    "dockerfile": "../tools/devContainer/.devcontainer/Dockerfile",
+    "args": {
+      "WAZUH_DEVCONTAINER_SOURCE": "induslogix-local"
+    }
+  },
+  "remoteUser": "root",
+  "privileged": true,
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/go:1": {},
+    "ghcr.io/devcontainers/features/python:1": {}
+  },
+  "containerEnv": {
+    "WAZUH_REPO": "${containerWorkspaceFolder}",
+    "WAZUH_HOME": "/var/wazuh-manager",
+    "WAZUH_DEV_SCRIPTS": "${containerWorkspaceFolder}/tools/devContainer/scripts",
+    "ENGINE_SRC": "${containerWorkspaceFolder}/src/engine",
+    "ENGINE_BUILD": "${containerWorkspaceFolder}/src/build/engine"
+  },
+  "postCreateCommand": "git submodule update --init --recursive && python3 -m unittest discover -s .github/scripts -p 'test_*.py' && python3 tools/induslogix/check_repository_policy.py --all",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools-extension-pack",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.makefile-tools",
+        "ms-python.python",
+        "redhat.vscode-yaml",
+        "github.vscode-github-actions",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "cmake.configureOnOpen": false,
+        "cmake.sourceDirectory": "${containerWorkspaceFolder}/src",
+        "cmake.buildDirectory": "${containerWorkspaceFolder}/src/build",
+        "editor.rulers": [80, 120],
+        "files.insertFinalNewline": true,
+        "files.trimTrailingWhitespace": true
+      }
+    }
+  }
+}

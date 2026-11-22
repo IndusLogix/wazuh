@@ -112,6 +112,16 @@ If applicable, describe any new unit or integration tests added as part of this 
 - [ ] No unresolved dependencies with other issues
 - [ ] ...
 
+## IndusLogix Fork Checklist
+
+- [ ] The change is focused and does not include unrelated formatting.
+- [ ] Upstream compatibility and future merge impact were considered.
+- [ ] Wazuh copyright, license notices, and third-party notices are preserved.
+- [ ] No proprietary source, detection logic, credentials, customer data, or
+      private endpoints were added to this GPL repository.
+- [ ] Any proprietary integration uses a documented external interface and has
+      received the required license and security review.
+
 <!--
 Include any additional information relevant to the review process.
 -->

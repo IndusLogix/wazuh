@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Wazuh: manager dependencies",
+      "type": "shell",
+      "command": "make",
+      "args": ["-C", "src", "TARGET=manager", "deps"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Wazuh: build manager (debug)",
+      "type": "shell",
+      "command": "make",
+      "args": ["-C", "src", "TARGET=manager", "DEBUG=1", "-j4"],
+      "dependsOn": "Wazuh: manager dependencies",
+      "problemMatcher": ["$gcc"],
+      "group": "build"
+    },
+    {
+      "label": "Wazuh: agent dependencies",
+      "type": "shell",
+      "command": "make",
+      "args": ["-C", "src", "TARGET=agent", "deps"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Wazuh: build agent (debug)",
+      "type": "shell",
+      "command": "make",
+      "args": ["-C", "src", "TARGET=agent", "DEBUG=1", "-j4"],
+      "dependsOn": "Wazuh: agent dependencies",
+      "problemMatcher": ["$gcc"],
+      "group": "build"
+    },
+    {
+      "label": "Wazuh: clean internal build",
+      "type": "shell",
+      "command": "make",
+      "args": ["-C", "src", "clean-internals"],
+      "problemMatcher": []
+    },
+    {
+      "label": "IndusLogix: compliance checks",
+      "type": "shell",
+      "command": "python3",
+      "args": ["tools/induslogix/check_repository_policy.py", "--all"],
+      "problemMatcher": []
+    }
+  ]
+}

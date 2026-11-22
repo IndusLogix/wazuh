@@ -1,0 +1,26 @@
+M0 partial check evidence, 2026-11-04
+Starting HEAD: bbd1cea999dd661483c3e5f51345385caa853319
+Ubuntu 24.04.3 LTS; GCC 14.2.0; CMake 3.30.5
+This is not evidence of completed builds, complete unit suites, or lab smoke tests.
+
+SPDX tests
+.............................................................................................................................
+----------------------------------------------------------------------
+Ran 125 tests in 16.699s
+
+OK
+
+Repository policy
+Repository policy check passed.
+
+exit_status=0
+
+Configuration fixtures
+Configuration vectors: 6 valid, 35 invalid; 0 unexpected results
+
+Configuration schema parity
+parity: 0 discrepancias
+
+Documentation
+check-docs: OK
+README ok: 50 rows

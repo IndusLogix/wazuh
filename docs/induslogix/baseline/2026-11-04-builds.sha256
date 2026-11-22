@@ -1,0 +1,15 @@
+2dcf0a5835f5a4fc5a4c16d9d2f9c675d7846c7251e6fb2098f0c6bed4503f2b  src/build/engine/wazuh-engine
+05c5bf6148e490b6c72bf1b87ea1b00089a181148b11fa3aac111e1e9f637fc5  src/build/bin/wazuh-manager-authd
+b8a539c7ca8345e8ef399e22af31a7cd44b26b62bed1163e99f7345917c881f0  src/build/bin/wazuh-manager-certs
+e44d1f1277be712f9f355720369fed06b6cfc0dff5f10cc9d911a24851fcd4cf  src/build/bin/wazuh-manager-conf
+c259e564348cd795e615ae42643442d1d6af631fc558ecd2364d929d0ada5eda  src/build/bin/wazuh-manager-db
+9ce53df67ba5c9a651a7a64ab0e171143852fcacd93cd55828a376cb057fdfdd  src/build/bin/wazuh-manager-keystore
+953c95d856a4fa178bf8bf65081a472fad3e9892a1248d335cb703d5ca780a1f  src/build/bin/wazuh-manager-modulesd
+ad60fe4899ab42aca28ea6e9617bdb79d1e1275c26988ff4f26e7460f1664f81  src/build/bin/wazuh-manager-remoted
+b8bbdf7636039244045c518ee4fef941d04e7fe1ebf34cfbec00f72030e78599  src/build/bin/wazuh-manager-service-control
+ce5eeb7ea729c8f72f1458eeea840f57d8faa1134a1e9bd1a406366015591bb0  /tmp/m0-agent-checkout/src/build/bin/wazuh-agent-auth
+6765a531eaadeea5a0174071c0d61a0199801747011300203593236421b11bc3  /tmp/m0-agent-checkout/src/build/bin/wazuh-agentd
+d15a42cd564795dc8dadca197ad5e3d4be6ae24ed040bf407d5a9abce529e845  /tmp/m0-agent-checkout/src/build/bin/wazuh-execd
+37d92f7e5bbaaee04a6d3fd57e645293ad7ba84431077b7ebc70cef480e012de  /tmp/m0-agent-checkout/src/build/bin/wazuh-logcollector
+387ef48e6bc5101fc445b7d49aacc16680613c71324699d8a51265defb609126  /tmp/m0-agent-checkout/src/build/bin/wazuh-modulesd
+596c640d0038830b431f81f7356c1a42899056e1a3d35c8d1070e70807a7cd34  /tmp/m0-agent-checkout/src/build/bin/wazuh-syscheckd

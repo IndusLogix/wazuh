@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: GPL-2.0-only
+name: IndusLogix M0 build baseline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Ubuntu 24.04 debug build (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [manager, agent]
+    env:
+      CC: gcc-14
+      CXX: g++-14
+    steps:
+      - name: Checkout source and submodules
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Install build toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-14 g++-14 cmake make curl procps \
+            autoconf automake libtool pkg-config libssl-dev libcmocka-dev \
+            lcov checkpolicy semodule-utils
+
+      - name: Record source and environment
+        run: |
+          mkdir -p baseline-evidence
+          {
+            git rev-parse HEAD
+            git remote -v
+            git submodule status --recursive
+            cat VERSION.json
+            cat /etc/os-release
+            gcc-14 --version
+            cmake --version
+            printf 'TARGET=%s DEBUG=1 CC=%s CXX=%s\n' '${{ matrix.target }}' "$CC" "$CXX"
+          } > baseline-evidence/environment.txt
+
+      - name: Check repository governance
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py' 2>&1 | tee baseline-evidence/spdx-tests.log
+          python3 tools/induslogix/check_repository_policy.py --all 2>&1 | tee baseline-evidence/repository-policy.log
+          python3 src/engine/tools/third-party-notices/generate.py readme --check README.md 2>&1 | tee baseline-evidence/notices.log
+
+      - name: Fetch pinned dependencies
+        run: |
+          set -o pipefail
+          make -C src TARGET=${{ matrix.target }} deps 2>&1 | tee baseline-evidence/dependencies.log
+
+      - name: Build debug binaries
+        run: |
+          set -o pipefail
+          make -C src TARGET=${{ matrix.target }} DEBUG=1 -j2 2>&1 | tee baseline-evidence/build.log
+
+      - name: Record built artifact hashes
+        run: |
+          find src/build/bin src/build/lib -type f -exec sha256sum {} + > baseline-evidence/artifacts.sha256
+          if [ '${{ matrix.target }}' = manager ]; then
+            test -x src/build/engine/wazuh-engine
+            sha256sum src/build/engine/wazuh-engine >> baseline-evidence/artifacts.sha256
+          fi
+          cp src/deps.lock.mk src/build/CMakeCache.txt baseline-evidence/
+
+      - name: Retain baseline evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m0-${{ matrix.target }}-${{ github.sha }}
+          path: baseline-evidence/
+          if-no-files-found: error
+          retention-days: 30

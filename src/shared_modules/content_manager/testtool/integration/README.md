@@ -21,7 +21,7 @@ What it asserts:
 
 | Gate | Why only a real cluster can answer it |
 |---|---|
-| The emitted sort works over a PIT spanning both indices | Steady state: the data index maps the cursor field, the consumer index does not. |
+| The emitted sort works over a PIT spanning both indices | Steady state: the CVE data index maps `offset` as `unsigned_long`, the consumer index does not map it, and the sort supplies `unmapped_type: unsigned_long`. A different synthetic type causes the feed search to fail with HTTP 400 on the 5.0 RC2 Indexer. |
 | `unmapped_type` saves the cold-start sort | OpenSearch needs a sort field mapped in **at least one** index of the search, so the consumer index lacking it is harmless on its own. The real risk is a fresh install: no documents in the data index means no dynamic mapping, the key is unmapped *everywhere*, and the search is rejected. That is a new manager's first feed load. Asserted both ways — rejected without the injection, accepted with it. |
 | `_doc`/`_id` works over the same PIT | Hash topics, the consumer check and the required-documents count sort on it without an `unmapped_type`, on the grounds that metafields exist in every index. That is an assumption about OpenSearch, so it is checked rather than trusted. |
 | Consumer documents are excluded query-side | `must_not` on the `_index` metafield. This is exactly where an alias would silently stop matching. |
